@@ -1,0 +1,20 @@
+import { Link, Route, Routes } from "react-router-dom";
+import StackPage from "./pages/StackPage";
+import UploadPage from "./pages/UploadPage";
+
+export default function App() {
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <Link to="/" className="brand">UML + Testing Platform</Link>
+      </header>
+      <main className="content">
+        <Routes>
+          <Route path="/" element={<UploadPage />} />
+          <Route path="/projects/:projectId" element={<StackPage />} />
+          <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
+        </Routes>
+      </main>
+    </div>
+  );
+}

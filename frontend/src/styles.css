@@ -1,0 +1,48 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #6b7388;
+  --primary: #4f46e5;
+  --border: #e2e6f0;
+  --error: #c62828;
+  --warn: #8a5a00;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+.shell { min-height: 100vh; }
+.topbar { padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--border); }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.content { max-width: 880px; margin: 32px auto; padding: 0 16px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+h1 { margin: 0 0 6px; font-size: 1.5rem; }
+.muted { color: var(--muted); }
+.dropzone {
+  margin-top: 20px; padding: 44px 20px; text-align: center; cursor: pointer;
+  border: 2px dashed var(--border); border-radius: 12px; transition: all 0.15s;
+}
+.dropzone:hover, .dropzone:focus-visible, .dropzone.dragging { border-color: var(--primary); background: #f3f2ff; outline: none; }
+.dropzone.disabled { cursor: progress; opacity: 0.85; }
+.progress { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 14px; }
+.bar { height: 100%; background: var(--primary); transition: width 0.15s; }
+.error { color: var(--error); margin-top: 14px; }
+.warn { color: var(--warn); }
+.notice { margin-top: 16px; padding: 10px 14px; background: #eef2ff; border-radius: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.grid div { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; }
+dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; }
+dd { margin: 0; font-weight: 600; }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: #eef2ff; color: var(--primary); border-radius: 99px; padding: 2px 10px; font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.actions { display: flex; gap: 12px; margin-top: 24px; }
+.btn {
+  padding: 12px 28px; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--primary); background: var(--card); color: var(--primary);
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
