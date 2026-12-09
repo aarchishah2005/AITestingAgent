@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import flows, projects
+from app.api import codemap, flows, projects
 from app.core.config import get_settings
 from app.core.db import ensure_indexes, mongo
 from app.services.cleanup import cleanup_loop
@@ -45,6 +45,7 @@ app.add_middleware(
 )
 app.include_router(projects.router)
 app.include_router(flows.router)
+app.include_router(codemap.router)
 
 
 @app.get("/api/health")

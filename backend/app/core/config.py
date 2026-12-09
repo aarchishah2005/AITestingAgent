@@ -31,6 +31,21 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
 
+    # Week 2: parser
+    max_parse_bytes: int = 1_000_000
+
+    # Week 2: sandbox
+    sandbox_image: str = "uml-sandbox-node20:latest"
+    sandbox_allow_install_network: bool = True  # network ONLY for the install step
+    sandbox_install_network: str = "bridge"
+    sandbox_install_ignore_scripts: bool = True  # blocks postinstall scripts of untrusted deps
+    sandbox_install_timeout_seconds: int = 300
+    sandbox_default_timeout_seconds: int = 120
+    sandbox_default_mem: str = "768m"
+    sandbox_default_cpu: float = 1.0
+    sandbox_pids_limit: int = 256
+    sandbox_max_output_bytes: int = 200_000
+
 
 @lru_cache
 def get_settings() -> Settings:

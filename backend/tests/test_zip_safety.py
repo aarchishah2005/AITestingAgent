@@ -11,6 +11,7 @@ LIMITS = ExtractionLimits(max_files=100, max_total_bytes=1_000_000, max_file_byt
 
 def _extract(tmp_path: Path, data: bytes, limits: ExtractionLimits = LIMITS):
     zip_path = tmp_path / "in.zip"
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
     zip_path.write_bytes(data)
     dest = tmp_path / "ws" / "project"
     return dest, extract_zip(zip_path, dest, limits)

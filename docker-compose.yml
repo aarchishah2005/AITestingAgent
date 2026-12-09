@@ -1,4 +1,11 @@
 services:
+  # Builds the sandbox image, prints the node version and exits.
+  sandbox-image:
+    build: ./sandbox
+    image: uml-sandbox-node20:latest
+    entrypoint: ["node", "--version"]
+    restart: "no"
+
   api:
     build: ./backend
     environment:
@@ -9,13 +16,22 @@ services:
       CORS_ORIGINS: '["http://localhost:5173"]'
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      SANDBOX_IMAGE: uml-sandbox-node20:latest
+    # Linux: export DOCKER_GID=$(getent group docker | cut -d: -f3)
+    group_add:
+      - "${DOCKER_GID:-0}"
     ports:
       - "8000:8000"
     volumes:
       - workspaces:/workspaces
+      - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
-      - mongo
-      - redis
+      mongo:
+        condition: service_started
+      redis:
+        condition: service_started
+      sandbox-image:
+        condition: service_completed_successfully
 
   mongo:
     image: mongo:7

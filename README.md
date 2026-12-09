@@ -47,3 +47,20 @@ Tests need no MongoDB or Redis (in-memory repository, lifespan not started).
 - Extraction rejects zip-slip, absolute paths, symlinks/special files, encrypted archives, disallowed extensions, and oversize/too-many-file archives.
 - `node_modules`, `.git`, `dist`, `build` and real `.env` files are skipped.
 - Workspaces are deleted after `WORKSPACE_TTL_SECONDS`.
+
+## Week 2: Code Parser + Sandbox
+
+```bash
+# 1. build the sandbox image once (docker compose up --build also does it)
+docker build -t uml-sandbox-node20:latest sandbox/
+
+# 2. upload, then analyze and read the CodeMap
+curl -F "file=@my-app.zip" http://localhost:8000/api/projects/upload
+curl -X POST "http://localhost:8000/api/projects/<id>/analyze"          # add ?force=true to re-parse
+curl http://localhost:8000/api/projects/<id>/codemap
+
+# 3. tests (parser tests need no Docker; Docker tests skip if the image is missing)
+cd backend && pip install -r requirements-dev.txt && pytest -q
+```
+Linux + compose: `export DOCKER_GID=$(getent group docker | cut -d: -f3)` before `docker compose up`.
+Mounting `docker.sock` into the API container is root-equivalent on the host. Use it for local development only.

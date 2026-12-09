@@ -5,3 +5,7 @@ pydantic-settings>=2.6,<3
 motor>=3.6,<4
 python-multipart>=0.0.18
 arq>=0.26,<1
+tree-sitter>=0.23,<0.26
+tree-sitter-javascript>=0.23,<0.26
+tree-sitter-typescript>=0.23,<0.24
+docker>=7.1,<8
