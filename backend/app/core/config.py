@@ -29,22 +29,37 @@ class Settings(BaseSettings):
     cleanup_in_api: bool = True
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # Week 2: parser
     max_parse_bytes: int = 1_000_000
 
     # Week 2: sandbox
     sandbox_image: str = "uml-sandbox-node20:latest"
-    sandbox_allow_install_network: bool = True  # network ONLY for the install step
+    sandbox_allow_install_network: bool = True
     sandbox_install_network: str = "bridge"
-    sandbox_install_ignore_scripts: bool = True  # blocks postinstall scripts of untrusted deps
+    sandbox_install_ignore_scripts: bool = True
     sandbox_install_timeout_seconds: int = 300
     sandbox_default_timeout_seconds: int = 120
     sandbox_default_mem: str = "768m"
     sandbox_default_cpu: float = 1.0
     sandbox_pids_limit: int = 256
     sandbox_max_output_bytes: int = 200_000
+
+    # Week 3: LLM
+    gemini_thinking_budget: int | None = None  # unset = model default; 0 disables thinking (cheapest)
+    llm_timeout_seconds: float = 60.0
+    llm_max_retries: int = 4
+    llm_backoff_base_seconds: float = 1.0
+    llm_backoff_max_seconds: float = 30.0
+    llm_temperature: float = 0.2
+    llm_max_output_tokens: int = 8192
+    llm_cache_enabled: bool = True
+    llm_cache_ttl_seconds: int = 30 * 24 * 3600
+
+    # Week 3: feature detection
+    feature_max_clusters: int = 60
+    feature_shared_min_clusters: int = 3
 
 
 @lru_cache

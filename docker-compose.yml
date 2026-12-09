@@ -15,7 +15,7 @@ services:
       WORKSPACES_DIR: /workspaces
       CORS_ORIGINS: '["http://localhost:5173"]'
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
       SANDBOX_IMAGE: uml-sandbox-node20:latest
     # Linux: export DOCKER_GID=$(getent group docker | cut -d: -f3)
     group_add:

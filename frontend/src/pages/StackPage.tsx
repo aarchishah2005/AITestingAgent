@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { getProject, startFlow } from "../api";
 import type { FlowName, ProjectOut } from "../types";
 
@@ -18,6 +18,7 @@ function Chips({ items }: { items: string[] }) {
 
 export default function StackPage() {
   const { projectId = "" } = useParams();
+  const navigate = useNavigate();
   const [project, setProject] = useState<ProjectOut | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<FlowName | null>(null);
@@ -107,8 +108,8 @@ export default function StackPage() {
       )}
 
       <div className="actions">
-        <button className="btn primary" disabled={busy !== null} onClick={() => void run("uml")}>
-          {busy === "uml" ? "Working…" : "UML"}
+        <button className="btn primary" disabled={busy !== null} onClick={() => navigate(`/projects/${projectId}/uml`)}>
+          UML
         </button>
         <button className="btn" disabled={busy !== null} onClick={() => void run("testing")}>
           {busy === "testing" ? "Working…" : "Testing"}

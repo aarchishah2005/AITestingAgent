@@ -64,3 +64,18 @@ cd backend && pip install -r requirements-dev.txt && pytest -q
 ```
 Linux + compose: `export DOCKER_GID=$(getent group docker | cut -d: -f3)` before `docker compose up`.
 Mounting `docker.sock` into the API container is root-equivalent on the host. Use it for local development only.
+
+## Week 3: Gemini + Feature detection
+
+Put your key in a `.env` file next to `docker-compose.yml` (compose reads it):
+```
+GEMINI_API_KEY=your-key
+GEMINI_MODEL=gemini-2.5-flash
+```
+```powershell
+$id = "PROJECT_ID"
+curl.exe -X POST "http://localhost:8000/api/projects/$id/uml/start"   # analyze if needed + detect features
+curl.exe "http://localhost:8000/api/projects/$id/features"
+```
+In the UI: upload, then click **UML**. Without a key, features come from heuristics only (a warning is shown).
+Tests: `cd backend && pytest -q` (Gemini is mocked, no key needed).

@@ -63,3 +63,43 @@ export interface FlowResponse {
   status: string;
   message: string;
 }
+// Level 3 
+export interface FeatureRoute {
+  method: string;
+  path: string;
+  file: string;
+  line: number;
+  handler: string | null;
+}
+
+export interface Feature {
+  id: string;
+  name: string;
+  description: string;
+  files: string[];
+  routes: FeatureRoute[];
+  models: string[];
+  components: string[];
+  hooks: string[];
+  fileCount: number;
+  source: "llm" | "heuristic";
+  clusterIds: string[];
+}
+
+export interface SharedCode {
+  files: string[];
+  routes: FeatureRoute[];
+  note: string;
+}
+
+export interface FeaturesResponse {
+  projectId: string;
+  fingerprint: string;
+  features: Feature[];
+  shared: SharedCode;
+  source: "llm" | "heuristic";
+  model: string | null;
+  cached: boolean;
+  warnings: string[];
+  generatedAt: string;
+}
