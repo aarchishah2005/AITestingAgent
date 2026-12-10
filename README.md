@@ -79,3 +79,15 @@ curl.exe "http://localhost:8000/api/projects/$id/features"
 ```
 In the UI: upload, then click **UML**. Without a key, features come from heuristics only (a warning is shown).
 Tests: `cd backend && pytest -q` (Gemini is mocked, no key needed).
+
+## Week 4: UML generation
+
+The frontend gained a dependency (mermaid), so rebuild it: `docker compose build frontend && docker compose up`.
+```powershell
+$id = "PROJECT_ID"
+curl.exe -X POST "http://localhost:8000/api/projects/$id/uml/start"               # detect features (note a feature id)
+curl.exe -X POST "http://localhost:8000/api/projects/$id/features/FEATURE_ID/uml" # generate diagrams
+curl.exe -X POST "http://localhost:8000/api/projects/$id/terminate"               # delete workspace + derived data
+```
+UI: upload, click **UML**, pick a feature, view the diagrams, then answer "Test this functionality?".
+Tests: `cd backend && pytest -q` (no new backend dependencies).

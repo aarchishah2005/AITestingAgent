@@ -103,3 +103,31 @@ export interface FeaturesResponse {
   warnings: string[];
   generatedAt: string;
 }
+
+export interface Diagram {
+  id: string;
+  title: string;
+  type: "class" | "flowchart" | "sequence";
+  mermaid: string;
+  notes: string[];
+}
+
+export interface UmlResponse {
+  projectId: string;
+  featureId: string;
+  featureName: string;
+  fingerprint: string;
+  overview: string;
+  keyFlows: string[];
+  diagrams: Diagram[];
+  source: "llm" | "heuristic";
+  model: string | null;
+  cached: boolean;
+  warnings: string[];
+  generatedAt: string;
+}
+
+export interface TerminateResponse {
+  projectId: string;
+  status: string;
+}

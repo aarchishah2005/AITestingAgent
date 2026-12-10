@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { startUml } from "../featuresApi";
-import type { Feature, FeaturesResponse } from "../types";
+import type { FeaturesResponse } from "../types";
 
 export default function UmlPage() {
   const { projectId = "" } = useParams();
+  const navigate = useNavigate();
   const [data, setData] = useState<FeaturesResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Feature | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     setData(null);
     setError(null);
-    setSelected(null);
     startUml(projectId)
       .then((res) => {
         if (!cancelled) setData(res);
@@ -56,7 +55,7 @@ export default function UmlPage() {
       <p className="muted">
         {data.features.length} feature{data.features.length === 1 ? "" : "s"} detected
         {data.source === "llm" ? ` with ${data.model ?? "Gemini"}` : " (heuristic grouping)"}.
-        Hover a button for its description.
+        Click one to generate its UML.
       </p>
 
       {data.warnings.map((w) => (
@@ -70,26 +69,15 @@ export default function UmlPage() {
           {data.features.map((f) => (
             <button
               key={f.id}
-              className={`feature${selected?.id === f.id ? " active" : ""}`}
+              className="feature"
               title={f.description}
               aria-label={`${f.name}: ${f.description}`}
-              onClick={() => setSelected(f)}
+              onClick={() => navigate(`/projects/${projectId}/uml/${f.id}`)}
             >
               <span className="feature-name">{f.name}</span>
               <span className="badge">{f.fileCount} files</span>
             </button>
           ))}
-        </div>
-      )}
-
-      {selected && (
-        <div className="notice">
-          <strong>{selected.name}</strong>: {selected.description}
-          <br />
-          <span className="muted">
-            {selected.routes.length} routes · {selected.models.length} models · {selected.components.length} components.
-            UML generation arrives in Week 4.
-          </span>
         </div>
       )}
 

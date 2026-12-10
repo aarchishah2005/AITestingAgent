@@ -62,3 +62,15 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bor
 .feature:hover, .feature:focus-visible, .feature.active { border-color: var(--primary); background: #f3f2ff; outline: none; }
 .badge { font-size: 0.75rem; font-weight: 600; color: var(--primary); background: #eef2ff; border-radius: 99px; padding: 2px 8px; }
 a.btn { text-decoration: none; display: inline-block; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; }
+.tab {
+  padding: 8px 14px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--muted);
+  background: var(--card); border: 1px solid var(--border); border-bottom: none; border-radius: 8px 8px 0 0;
+}
+.tab.active { color: var(--primary); background: #f3f2ff; border-color: var(--primary); }
+.diagram-box { border: 1px solid var(--border); border-radius: 0 10px 10px 10px; padding: 16px; overflow: auto; background: #fff; }
+.diagram svg { max-width: 100%; height: auto; }
+.source { background: #f5f7fb; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 0.8rem; }
+.flows { margin: 8px 0 12px; padding-left: 20px; color: var(--muted); }
+.question { margin-top: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: #fafbff; }
