@@ -61,6 +61,13 @@ class Settings(BaseSettings):
     feature_max_clusters: int = 60
     feature_shared_min_clusters: int = 3
 
+    # Week 5: agents
+    agent_max_concurrency: int = 2
+    agent_run_timeout_seconds: int = 900
+    agent_unit_max_targets: int = 5
+    agent_unit_max_source_bytes: int = 20_000
+    agent_static_max_issues: int = 500
+
 
 @lru_cache
 def get_settings() -> Settings:

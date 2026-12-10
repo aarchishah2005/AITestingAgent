@@ -91,3 +91,8 @@ curl.exe -X POST "http://localhost:8000/api/projects/$id/terminate"             
 ```
 UI: upload, click **UML**, pick a feature, view the diagrams, then answer "Test this functionality?".
 Tests: `cd backend && pytest -q` (no new backend dependencies).
+
+## Week 5: Testing agents
+`GET /api/projects/{id}/agents` lists agents and whether they apply. `POST /api/projects/{id}/agents/{name}/run` runs one
+(`static`, `unit_test`). Optional JSON body: `{"scopeFiles": ["backend/a.js"], "featureId": "user-management"}`.
+Generated tests exist only inside the sandbox copy and are never written to your workspace.

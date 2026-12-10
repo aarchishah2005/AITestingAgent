@@ -49,8 +49,10 @@ def uml_api(api):
     backend = FakeBackend([plan([feat("User Management", ["user"]), feat("Order Management", ["order"])], ["health"]), overview])
     llm = LLMService(backend, InMemoryLLMCache(), settings)
     stores = {"uml": FakeUmlRepo(), "sessions": FakeSessionRepo(), "purger": FakePurger()}
-    app.dependency_overrides[get_codemap_repo] = lambda: InMemoryCodeMapRepo()
-    app.dependency_overrides[get_feature_repo] = lambda: InMemoryFeatureRepo()
+    cm_store = InMemoryCodeMapRepo()
+    feature_store = InMemoryFeatureRepo()
+    app.dependency_overrides[get_codemap_repo] = lambda: cm_store
+    app.dependency_overrides[get_feature_repo] = lambda: feature_store
     app.dependency_overrides[get_llm] = lambda: llm
     app.dependency_overrides[get_uml_repo] = lambda: stores["uml"]
     app.dependency_overrides[get_session_repo] = lambda: stores["sessions"]
