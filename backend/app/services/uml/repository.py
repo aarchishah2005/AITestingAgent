@@ -60,3 +60,4 @@ class DerivedDataPurger:
         await self.db["codemaps"].delete_one({"_id": project_id})
         await self.db["features"].delete_one({"_id": project_id})
         await self.db["uml_diagrams"].delete_many({"project_id": project_id})
+        await self.db["test_runs"].delete_many({"project_id": project_id})

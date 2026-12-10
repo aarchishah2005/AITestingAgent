@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import codemap, features, flows, projects, uml, agents
+from app.api import codemap, features, flows, projects, uml, agents, testing
 from app.core.config import get_settings
 from app.core.db import ensure_indexes, mongo
 from app.services.cleanup import cleanup_loop
@@ -50,6 +50,7 @@ app.include_router(features.router)
 app.include_router(features.router)
 app.include_router(uml.router)
 app.include_router(agents.router)
+app.include_router(testing.router)
 
 @app.get("/api/health")
 async def health() -> dict[str, str]:
