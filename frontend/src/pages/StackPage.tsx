@@ -35,6 +35,10 @@ export default function StackPage() {
   }, [projectId]);
 
   async function run(flow: FlowName) {
+    if (flow === "testing") {
+      navigate(`/projects/${projectId}/testing`);
+      return;
+    }
     setBusy(flow);
     setNotice(null);
     try {

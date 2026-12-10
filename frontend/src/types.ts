@@ -131,3 +131,64 @@ export interface TerminateResponse {
   projectId: string;
   status: string;
 }
+
+export type AgentState = "pending" | "running" | "passed" | "failed" | "error" | "skipped";
+export type Severity = "low" | "medium" | "high" | "critical";
+
+export interface AgentProgress {
+  name: string;
+  state: AgentState;
+  reason: string | null;
+  startedAt: string | null;
+  finishedAt: string | null;
+  issueCount: number;
+}
+
+export interface BugFix {
+  id: string;
+  severity: Severity;
+  file: string;
+  line: number;
+  title: string;
+  evidence: string;
+  suggestedFix: string;
+  agents: string[];
+  occurrences: number;
+}
+
+export interface ReportSummary {
+  verdict: "pass" | "fail" | "error";
+  headline: string;
+  totalIssues: number;
+  bySeverity: Record<string, number>;
+  byAgent: Record<string, number>;
+  agentsRun: number;
+  agentsSkipped: number;
+  agentsErrored: number;
+}
+
+export interface Report {
+  summary: ReportSummary;
+  items: BugFix[];
+  notes: string[];
+}
+
+export interface RunRecord {
+  runId: string;
+  projectId: string;
+  featureId: string | null;
+  featureName: string | null;
+  scopeFileCount: number | null;
+  status: "queued" | "running" | "completed" | "failed";
+  agents: AgentProgress[];
+  report: Report | null;
+  error: string | null;
+  createdAt: string;
+  finishedAt: string | null;
+}
+
+export type RunEvent =
+  | { type: "snapshot" | "done"; run: RunRecord }
+  | { type: "status"; status: RunRecord["status"]; agents: AgentProgress[] }
+  | { type: "agent"; agent: AgentProgress }
+  | { type: "error"; message: string };

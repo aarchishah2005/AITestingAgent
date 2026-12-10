@@ -96,3 +96,11 @@ Tests: `cd backend && pytest -q` (no new backend dependencies).
 `GET /api/projects/{id}/agents` lists agents and whether they apply. `POST /api/projects/{id}/agents/{name}/run` runs one
 (`static`, `unit_test`). Optional JSON body: `{"scopeFiles": ["backend/a.js"], "featureId": "user-management"}`.
 Generated tests exist only inside the sandbox copy and are never written to your workspace.
+
+## Week 6: Master Agent
+```powershell
+$id = "PROJECT_ID"
+curl.exe -X POST "http://localhost:8000/api/projects/$id/testing/run" -H "Content-Type: application/json" -d '{\"featureId\":\"user-management\"}'
+curl.exe "http://localhost:8000/api/projects/$id/testing/latest"
+```
+UI: pick a functionality, then "Yes, test it" shows live agent progress and the Bug & Fix report. The **Testing** button on the stack page runs the whole project.

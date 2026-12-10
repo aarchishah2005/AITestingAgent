@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import MermaidView from "../components/MermaidView";
-import { generateUml, requestTest, terminateProject } from "../umlApi";
+import { generateUml, terminateProject } from "../umlApi";
 import type { UmlResponse } from "../types";
 
 type Step = "ask" | "next";
@@ -15,7 +15,7 @@ export default function FeatureUmlPage() {
   const [showSource, setShowSource] = useState(false);
   const [step, setStep] = useState<Step>("ask");
   const [notice, setNotice] = useState<string | null>(null);
-  const [busy, setBusy] = useState<"test" | "terminate" | null>(null);
+  const [busy, setBusy] = useState<"terminate" | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -37,17 +37,8 @@ export default function FeatureUmlPage() {
     };
   }, [projectId, featureId, attempt]);
 
-  async function onTest() {
-    setBusy("test");
-    try {
-      const res = await requestTest(projectId, featureId);
-      setNotice(res.message);
-    } catch (e) {
-      setNotice(e instanceof Error ? e.message : "Request failed.");
-    } finally {
-      setBusy(null);
-      setStep("next");
-    }
+  function onTest() {
+    navigate(`/projects/${projectId}/testing?feature=${featureId}`);
   }
 
   async function onTerminate() {
@@ -135,8 +126,8 @@ export default function FeatureUmlPage() {
           <>
             <strong>Test this functionality?</strong>
             <div className="actions">
-              <button className="btn primary" disabled={busy !== null} onClick={() => void onTest()}>
-                {busy === "test" ? "Working…" : "Yes, test it"}
+              <button className="btn primary" onClick={onTest}>
+                Yes, test it
               </button>
               <button className="btn" disabled={busy !== null} onClick={() => setStep("next")}>No</button>
             </div>

@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
 import FeatureUmlPage from "./pages/FeatureUmlPage";
 import StackPage from "./pages/StackPage";
+import TestingPage from "./pages/TestingPage";
 import UmlPage from "./pages/UmlPage";
 import UploadPage from "./pages/UploadPage";
 
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/projects/:projectId" element={<StackPage />} />
           <Route path="/projects/:projectId/uml" element={<UmlPage />} />
           <Route path="/projects/:projectId/uml/:featureId" element={<FeatureUmlPage />} />
+          <Route path="/projects/:projectId/testing" element={<TestingPage />} />
           <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
         </Routes>
       </main>
